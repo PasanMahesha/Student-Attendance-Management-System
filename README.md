@@ -62,7 +62,15 @@ php artisan serve
 
 Open http://localhost:8000 and log in with `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD`. The demo admin is `admin@example.com` / `password`.
 
-With `MAIL_MAILER=log`, emails are written to `storage/logs/laravel.log`. To send real emails locally, fill in the SMTP settings described in `.env` and run `php artisan config:clear`. Locally `QUEUE_CONNECTION=sync` sends emails immediately; in production use `database` with the cron below.
+With `MAIL_MAILER=log`, emails are written to `storage/logs/laravel.log`. To send real emails locally, fill in the SMTP settings described in `.env` and run `php artisan config:clear`.
+
+Emails are sent in the background (`QUEUE_CONNECTION=database`). Locally, keep a worker running in a second terminal:
+
+```bash
+php artisan queue:work --tries=3 --timeout=120
+```
+
+In production the cron below processes the queue.
 
 Run tests and the code-style check:
 
